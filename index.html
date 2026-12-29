@@ -1734,8 +1734,7 @@
        CRICAPI FETCH
     ════════════════════════════════════════════════ */
     function resolveTeam(name = '') {
-      const n = name.toLowerCase();
-      if (n.includes('mumbai')) return 'MI';
+      
       if (n.includes('chennai')) return 'CSK';
       if (n.includes('bangalore') || n.includes('royal challengers')) return 'RCB';
       if (n.includes('kolkata')) return 'KKR';
@@ -1840,8 +1839,7 @@
       if (dec) { document.getElementById('pDecision').value = dec; }
 
       // Switch to predict tab
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+     
       document.getElementById('panel-predict').classList.add('active');
       document.querySelector('.tab:nth-child(2)').classList.add('active');
     }
