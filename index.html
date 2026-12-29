@@ -1174,7 +1174,7 @@
       { name: "MA Chidambaram, Chennai", pitch: "Spin", pace: 22, spin: 78, bounce: 28, avg: 152, dew: false },
       { name: "Eden Gardens, Kolkata", pitch: "Balanced", pace: 50, spin: 50, bounce: 50, avg: 165, dew: true },
       { name: "Chinnaswamy, Bangalore", pitch: "Batting", pace: 35, spin: 35, bounce: 58, avg: 188, dew: true },
-      { name: "Arun Jaitley, Delhi", pitch: "batting", pace: 45, spin: 48, bounce: 46, avg: 168, dew: false },
+      { name: "Arun Jaitley, Delhi", pitch: "Balanced", pace: 45, spin: 48, bounce: 46, avg: 168, dew: false },
       { name: "RGSITS, Hyderabad", pitch: "Batting", pace: 38, spin: 42, bounce: 54, avg: 172, dew: true },
       { name: "Sawai Mansingh, Jaipur", pitch: "Spin", pace: 28, spin: 66, bounce: 32, avg: 156, dew: false },
       { name: "PCA, Mohali", pitch: "Pace", pace: 68, spin: 22, bounce: 64, avg: 160, dew: false },
@@ -1734,7 +1734,8 @@
        CRICAPI FETCH
     ════════════════════════════════════════════════ */
     function resolveTeam(name = '') {
-      
+      const n = name.toLowerCase();
+      if (n.includes('mumbai')) return 'MI';
       if (n.includes('chennai')) return 'CSK';
       if (n.includes('bangalore') || n.includes('royal challengers')) return 'RCB';
       if (n.includes('kolkata')) return 'KKR';
@@ -1756,7 +1757,7 @@
       document.getElementById('liveError').style.display = 'none';
 
       try {
-       
+        const API_URL = `https://api.cricapi.com/v1/currentMatches?apikey=${key}&offset=0`;
         const CORS_PROXY = 'https://corsproxy.io/?url=';
 
         let res, json;
@@ -1839,7 +1840,8 @@
       if (dec) { document.getElementById('pDecision').value = dec; }
 
       // Switch to predict tab
-     
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.getElementById('panel-predict').classList.add('active');
       document.querySelector('.tab:nth-child(2)').classList.add('active');
     }
